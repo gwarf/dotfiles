@@ -49,6 +49,10 @@ Mail/.notmuch/hooks/post-new
 # rbw-agent needs a desktop for pinentry; headless hosts have neither.
 .config/systemd/user/rbw-agent.service
 .config/systemd/user/graphical-session.target.wants/rbw-agent.service
+# ntfy desktop subscriber; its token credential is sealed per workstation.
+.config/systemd/user/ntfy-desktop.service
+.config/systemd/user/graphical-session.target.wants/ntfy-desktop.service
+.local/bin/ntfy-desktop-subscribe
 {{- end }}
 {{- if ne .chezmoi.osRelease.id "arch" }}
 # Arch packages the fabric CLI as fabric-ai (extra/fabric is the Python SSH
@@ -68,10 +72,6 @@ Mail/.notmuch/hooks/post-new
 .config/systemd/user/graphical-session.target.wants/brave-interceptor.service
 # Hyprland's polkit agent; torpedo's KDE session brings its own.
 .config/systemd/user/graphical-session.target.wants/hyprpolkitagent.service
-# ntfy desktop subscriber; its token credential is sealed on sikaru only.
-.config/systemd/user/ntfy-desktop.service
-.config/systemd/user/graphical-session.target.wants/ntfy-desktop.service
-.local/bin/ntfy-desktop-subscribe
 {{- end }}
 {{- if eq .chezmoi.hostname "assist" }}
 # aerc resolves `rbw` at render time, and chezmoi apply runs unattended here
