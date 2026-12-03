@@ -1,3 +1,4 @@
+{{ if has .chezmoi.hostname .desktops -}}
 -- https://github.com/mmai/dotfiles/blob/master/.config/LazyVim/lua/plugins/markdown.lua
 -- TODO: check and merge useful bits from other configurations
 -- https://github.com/Gentleman-Programming/Gentleman.Dots/blob/main/GentlemanNvim/nvim/lua/plugins/obsidian.lua
@@ -38,3 +39,4 @@ if not vim.uv.os_uname().sysname:find("FreeBSD") then
 else
   return {}
 end
+{{ end -}}

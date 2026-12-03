@@ -1,3 +1,4 @@
+{{ if has .chezmoi.hostname .desktops -}}
 -- XXX: currently on FreeBSD blink.cmp is failing to install
 -- https://github.com/Saghen/blink.cmp/issues/940
 if not vim.uv.os_uname().sysname:find("FreeBSD") then
@@ -28,3 +29,4 @@ else
     },
   }
 end
+{{ end -}}

@@ -1,3 +1,4 @@
+{{ if has .chezmoi.hostname .desktops -}}
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/lsp/init.lua
 return {
   {
@@ -305,3 +306,4 @@ return {
   --   },
   -- },
 }
+{{ end -}}

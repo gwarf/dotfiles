@@ -57,12 +57,20 @@ Mail/.notmuch/hooks/post-new
 {{- if has .chezmoi.hostname .desktops }}
 .config/nvim/lua/plugins/server.lua
 {{- else }}
-# Server neovim profile: these specs pull language servers, AI and mail tools.
-.config/nvim/lua/plugins/completion.lua
-.config/nvim/lua/plugins/gemini.lua
-.config/nvim/lua/plugins/lsp.lua
-.config/nvim/lua/plugins/mail.lua
-.config/nvim/lua/plugins/obsidian.lua
+# Servers have no graphical session.
+.config/alacritty
+.config/autostart
+.config/backgrounds
+.config/brave-flags.conf
+.config/chromium-flags.conf
+.config/foot
+.config/ghostty
+.config/hypr
+.config/kitty
+.config/rofi
+.config/waybar
+.local/bin/hypr-keybindings-menu
+.local/bin/hypr-power-menu
 {{- end }}
 {{- if ne .chezmoi.osRelease.id "arch" }}
 # Arch packages the fabric CLI as fabric-ai (extra/fabric is the Python SSH

@@ -1,0 +1,9 @@
+{{- if not (has .chezmoi.hostname .desktops) }}
+# Servers: delete neovim specs the repo no longer has, since a stale one can
+# turn Mason or parser builds back on. Repo specs are excluded (a managed
+# target listed here is an error); desktop-only ones render empty instead.
+.config/nvim/lua/plugins/*.lua
+{{- range glob (joinPath .chezmoi.sourceDir "private_dot_config/nvim/lua/plugins/*") }}
+!.config/nvim/lua/plugins/{{ base . | trimSuffix ".tmpl" | trimPrefix "symlink_" | trimPrefix "remove_" }}
+{{- end }}
+{{- end }}
