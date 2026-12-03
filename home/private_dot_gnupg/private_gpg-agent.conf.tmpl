@@ -8,9 +8,6 @@ pinentry-program /opt/homebrew/bin/pinentry-mac
 pinentry-program /usr/local/bin/pinentry-mac
 {{- end }}
 {{- end }}
-{{- if eq .chezmoi.os "freebsd" -}}
-pinentry-program /usr/local/bin/pinentry-gnome3
-{{- end }}
 {{- if eq .chezmoi.os "linux" }}
 # I don't want pinentry-gnome3 to prevent be to get my pass from my password
 # manager
