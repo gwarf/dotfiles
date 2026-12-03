@@ -12,17 +12,6 @@ doas pkg install -y {{ . | quote }}
 doas pkg install -y {{ . | quote }}
 {{ end -}}
 
-{{ if eq .chezmoi.hostname "brutal" }}
-# "FreeBSD: install cli package set"
-{{ range .packages.freebsd.cli -}}
-doas pkg install -y {{ . | quote }}
-{{ end -}}
-# "FreeBSD: install desktop package set"
-{{ range .packages.freebsd.desktop -}}
-doas pkg install -y {{ . | quote }}
-{{ end -}}
-{{ end -}}
-
 {{ else if eq .chezmoi.os "darwin" -}}
 
 brew bundle --file=/dev/stdin <<EOF
