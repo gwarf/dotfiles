@@ -1,0 +1,5 @@
+# Hosts with a desktop session. Every other host is a server and gets the
+# minimal neovim profile: no Mason, no treesitter parser builds, few extras.
+desktops:
+  - "sikaru"
+  - "torpedo"

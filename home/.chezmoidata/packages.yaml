@@ -170,26 +170,10 @@ packages:
       - "notmuch"
       - "py311-khard"
       - "py311-httpie"
+    # FreeBSD hosts are servers: neovim runs its server profile there (see
+    # hosts.yaml), which needs no language server, linter or toolchain.
     neovim:
-      - "go-yq"
-      - "hs-ShellCheck"
-      - "lazygit"
       - "neovim"
-      - "npm"
-      - "openjdk11"
-      - "python"
-      - "py311-ansible-lint"
-      - "py311-black"
-      - "py311-debugpy"
-      - "py311-pyright"
-      - "rubygem-mdl"
-      - "ruff"
-      - "rust"
-      - "shfmt"
-      - "stylua"
-      - "terraform"
-      - "texlab"
-      - "tflint"
     desktop:
       - "chromium"
       - "drm-kmod"

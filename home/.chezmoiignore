@@ -54,6 +54,16 @@ Mail/.notmuch/hooks/post-new
 .config/systemd/user/graphical-session.target.wants/ntfy-desktop.service
 .local/bin/ntfy-desktop-subscribe
 {{- end }}
+{{- if has .chezmoi.hostname .desktops }}
+.config/nvim/lua/plugins/server.lua
+{{- else }}
+# Server neovim profile: these specs pull language servers, AI and mail tools.
+.config/nvim/lua/plugins/completion.lua
+.config/nvim/lua/plugins/gemini.lua
+.config/nvim/lua/plugins/lsp.lua
+.config/nvim/lua/plugins/mail.lua
+.config/nvim/lua/plugins/obsidian.lua
+{{- end }}
 {{- if ne .chezmoi.osRelease.id "arch" }}
 # Arch packages the fabric CLI as fabric-ai (extra/fabric is the Python SSH
 # tool); other hosts install the upstream binary under its own name.
