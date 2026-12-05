@@ -229,5 +229,14 @@ for _, home in ipairs({
         workspace = home[2] .. " silent",
     })
 end
+-- Chat apps on 3 get full-height columns that scroll right instead of
+-- shrinking each other.
+hl.workspace_rule({ workspace = "3", layout = "scrolling" })
+-- Bitwarden's popped-out extension window is a small dialog, not a tile.
+hl.window_rule({
+    name  = "bitwarden-popout",
+    match = { class = "^firefox$", title = "^Extension: \\(Bitwarden" },
+    float = true,
+})
 {{- end }}
 {{ end -}}
