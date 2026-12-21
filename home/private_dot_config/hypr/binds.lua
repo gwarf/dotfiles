@@ -36,7 +36,7 @@ local binds = {
     { "Print", "Screenshot region", run([[grim -g "$(slurp)" - | satty --filename -]]) },
     { "SHIFT + Print", "Screenshot screen", run("grim - | satty --filename -") },
     { "SUPER + Print", "Colour picker", run("hyprpicker -a") },
-    { "SUPER + CTRL + V", "Clipboard history", run("cliphist list | rofi -dmenu -p clipboard | cliphist decode | wl-copy") },
+    { "SUPER + V", "Clipboard history", run("cliphist list | rofi -dmenu -p clipboard | cliphist decode | wl-copy") },
     { "SUPER + CTRL + L", "Lock", run("loginctl lock-session") },
     { "SUPER + COMMA", "Dismiss notification", run("swaync-client --hide-latest") },
     { "SUPER + SHIFT + COMMA", "Notification centre", run("swaync-client -t") },
