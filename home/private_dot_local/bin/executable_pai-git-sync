@@ -151,6 +151,16 @@ repo_mid_operation() {
 			return 0
 		fi
 	done
+	# No marker file exists for a failed stash pop; `git add -A` would stage the
+	# conflict markers as content.
+	if [ -n "$(unmerged_paths)" ]; then
+		echo "an unresolved conflict"
+	fi
+}
+
+# Paths with conflict stages in the index, one per line.
+unmerged_paths() {
+	git diff --name-only --diff-filter=U 2>/dev/null
 }
 
 # Fetch anew and autostash: slow commit hooks let origin move and the tree dirty.
@@ -164,6 +174,14 @@ integrate_upstream() {
 	fi
 	out=$(git merge --autostash --no-gpg-sign --no-verify --no-edit origin/main 2>&1) && {
 		printf '%s\n' "$out"
+		# The merge exits 0 even when putting the autostash back conflicts: the
+		# file is left with markers and the edit stays in the stash.
+		local unmerged
+		unmerged=$(unmerged_paths)
+		if [ -n "$unmerged" ]; then
+			record_failure "🚨 pai-git-sync[$name]: merged, but an uncommitted edit conflicts with it in ${unmerged//$'\n'/, } — the edit is kept in the stash, resolve manually"
+			return 1
+		fi
 		return 0
 	}
 	printf '%s\n' "$out" >&2
