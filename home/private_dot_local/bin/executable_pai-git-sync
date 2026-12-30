@@ -59,6 +59,35 @@ notify_leak_block() {
 	"$notifier" leak-block "$name" "$hits" >/dev/null 2>&1 || true
 }
 
+# Which paths change on their own between ticks is the repo's business: it may
+# ship a .sync-quiet-paths at its root, one pathspec per line. Anything else
+# staged is someone's uncommitted work, so the subject names it.
+# Runs in the repo, after staging; prints the commit subject.
+commit_subject() {
+	local stamp="$1" quiet_file=".sync-quiet-paths" line shown=3
+	local -a excludes=() swept=()
+	if [ ! -r "$quiet_file" ]; then
+		printf 'auto: timed sync %s\n' "$stamp"
+		return 0
+	fi
+	while IFS= read -r line || [ -n "$line" ]; do
+		case "$line" in '' | '#'*) continue ;; esac
+		excludes+=(":(exclude)$line")
+	done <"$quiet_file"
+	mapfile -d '' -t swept < <(git diff --cached --name-only -z -- . ${excludes[@]+"${excludes[@]}"} 2>/dev/null)
+	if [ "${#swept[@]}" -eq 0 ]; then
+		printf 'auto: timed sync %s\n' "$stamp"
+		return 0
+	fi
+	local list
+	list=$(printf '%s, ' "${swept[@]:0:shown}")
+	list=${list%, }
+	if [ "${#swept[@]}" -gt "$shown" ]; then
+		list="$list (+$((${#swept[@]} - shown)) more)"
+	fi
+	printf 'auto: swept uncommitted work: %s\n' "${list//$'\n'/ }"
+}
+
 # Age floor for calling a lock abandoned. Real git operations on these repos
 # finish in seconds, so an empty lock this old with no holder is a corpse.
 STALE_LOCK_MIN_AGE=900
@@ -225,7 +254,7 @@ sync_repo() {
 		local commit_err leak_hits
 		commit_err=$(mktemp) || commit_err=/dev/null
 		local commit_rc=0
-		git commit --no-gpg-sign -m "auto: timed sync $(date '+%Y-%m-%d %H:%M')" 2>"$commit_err" || commit_rc=$?
+		git commit --no-gpg-sign -m "$(commit_subject "$(date '+%Y-%m-%d %H:%M')")" 2>"$commit_err" || commit_rc=$?
 		relay_to_stderr "$commit_err"
 		if [ "$commit_rc" -ne 0 ]; then
 			# The hook prints file, line and a fingerprint for each hit, never the value.
